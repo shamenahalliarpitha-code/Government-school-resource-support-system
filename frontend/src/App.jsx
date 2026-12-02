@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import Schools from "./pages/Schools.jsx";
 import {
   LayoutDashboard,
   School,
@@ -405,27 +406,29 @@ function App() {
                 </article>
               </section>
             </>
-          ) : (
-            <section className="panel section-placeholder">
-              <div className="placeholder-icon">
-                <ClipboardList size={30} />
-              </div>
-              <h2>{activePage}</h2>
-              <p>
-                The {activePage.toLowerCase()} module will be developed in the
-                next frontend phase. This is a navigation preview; backend
-                integration is not connected yet.
-              </p>
-              <button
-                className="secondary-button"
-                onClick={() => changePage("Dashboard")}
-              >
-                Back to Dashboard
-              </button>
-            </section>
-          )}
+         ) : activePage === "Schools" ? (
+  <Schools />
+) : (
+  <section className="panel section-placeholder">
+    <div className="placeholder-icon">
+      <School size={28} />
+    </div>
+    <h2>{activePage}</h2>
+    <p>
+      The {activePage.toLowerCase()} module will be developed
+      in the upcoming stages.
+    </p>
+    <button
+      className="primary-button"
+      onClick={() => changePage("Dashboard")}
+    >
+      Back to Dashboard
+    </button>
+  </section>
+)}
 
-          <section className="panel requests-panel">
+         {activePage === "Dashboard" && (
+  <section className="panel requests-panel">
             <div className="panel-heading requests-heading">
               <div>
                 <h2>Recent Resource Requests</h2>
@@ -505,7 +508,7 @@ function App() {
               requests
             </div>
           </section>
-
+         )}
           <footer className="app-footer">
             Government School Resource Support System
             <span>GSRSS • Frontend Development</span>
